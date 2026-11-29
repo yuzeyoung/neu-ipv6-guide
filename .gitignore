@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+
+# Local configuration and credentials
+.env
+.env.*
+.ssh/
+id_ed25519
+id_rsa
+*.key
+*.pem
+*.ppk
+*.p12
+*.pfx
+/*.json
+/*.yaml
+/*.yml
+*.log
