@@ -26,7 +26,7 @@
 
 ## S05 · Android 和 iPad（Step 9）
 
-[Step 9](README.md#step-9) 的图 18–20 展示访达的「隔空传送」入口、Android 节点延迟检测和 iPad 的本地配置入口。
+[Step 9](README.md#step-9) 的图 18–22 展示访达的「隔空传送」入口、Android FlClash 的基础配置入口与 IPv6 开关、节点延迟检测和 iPad 的本地配置入口。图 19 和图 20 由 GPT Image 在实拍截图上添加标记，图 20 的测速链接已遮盖。
 
 ## 发布前统一检查
 

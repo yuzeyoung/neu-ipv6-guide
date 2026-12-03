@@ -637,18 +637,27 @@ sudo timeout 20 tcpdump -ni any -c 20 'udp dst port 30001'
 
 图 18 · 在访达里右键点击文件，选蓝色高亮的「隔空传送」。示例文件名已遮盖。
 
-### Android · FlClash 导入 YAML
+<a name="android-flclash-ipv6"></a>
+
+### Android · FlClash 导入 YAML 并开启 IPv6
 
 1. **在 Mac 导出独立配置。** 请 Agent 把节点和必要规则内嵌到一个 `.yaml` 文件，保留证书校验，用兼容的 Mihomo 核心检查，并告诉你保存位置。请它确认文件不再依赖 Mac 上的 `127.0.0.1:8443` 订阅或节点列表。
 2. **把 YAML 保存到手机。** YAML 内含节点凭据。微信输入法会优先尝试设备直连，直连不可用时可能经服务器协助传输。如果接受这种方式，在 Mac 访达右键点击 YAML，按图 18 选「隔空传送」，再选已关联的 Android 手机。收到后，把文件保存到手机的「下载」或其他能找到的目录。希望全程本地传输时，可以用 USB 和支持 Android 文件传输的工具，将文件复制到同一目录。 [微信输入法隐私政策](https://wxkeyboardcms-1258476243.file.myqcloud.com/page/article/index/4.html)
 
 3. **在 FlClash 导入并选中。** 打开底部「配置」，点「添加配置 → 通过文件导入」。在系统文件选择器里打开刚才保存的目录，选中收到的 `.yaml` 文件。找不到时，先到手机的文件管理器确认保存位置和后缀，再回 FlClash 选择。导入后回到「配置」页，点新卡片，确认它已高亮。 [FlClash 中文界面文本](https://github.com/concord-net/FlClash/blob/main/arb/intl_zh.arb)
-4. **启动并检查节点。** 在「仪表盘」启动 FlClash，首次启动时按系统提示允许 VPN 连接。打开「工具 → 基础配置」，确认 **IPv6** 已开启。本次使用的版本里，这项设置会覆盖 YAML 的 IPv6 设置。回到「代理 → 节点选择」，点右下角的延迟测试按钮。图 19 中高亮卡片是选中的 IPv6 Hysteria2，绿色 `ms` 是本次节点检测的读数。开启 IPv6 后，原先超时的 IPv6 节点恢复，本次 8 个节点均测得延迟。
-5. **验证一次网页访问。** 在实际生效的策略组选定要测试的节点，打开一个会按规则走代理的网页，再核对连接记录里的实际节点。
+4. **在 FlClash 开启 IPv6。** 在底部点「工具」，进入「基础配置」，打开 **IPv6** 开关，确认滑块在右侧。即使导入的 YAML 已写有 `ipv6: true`，也要确认这个开关已打开。本次使用的版本里，FlClash 的基础配置会覆盖 YAML 中的 IPv6 设置。
 
-![图 19 Android FlClash 节点选择页，圈出选中的 IPv6 Hysteria2 和绿色延迟读数](images/09-1-flclash-android-delay.png)
+   <img src="images/09-4-flclash-android-tools.png" alt="图 19 Android FlClash 工具页，黄色框标出工具标签和基础配置入口" width="280">
+   <img src="images/09-5-flclash-android-ipv6.png" alt="图 20 Android FlClash 基础配置页，黄色框标出已开启的 IPv6 开关" width="280">
 
-图 19 · ① 选中的 IPv6 Hysteria2，② 该节点的延迟读数
+   图 19 · 从「工具」进入「基础配置」。图 20 · 打开 IPv6 开关。
+
+5. **启动并测试节点。** 在「仪表盘」启动 FlClash，首次启动时按系统提示允许 VPN 连接。进入「代理 → 节点选择」，点右下角的延迟测试按钮。如果 YAML 已成功导入，但 IPv6 节点全部超时，先检查上一步的 IPv6 开关，开启后再测。本次开启后，原先超时的 IPv6 节点恢复，8 个节点均测得延迟。
+6. **验证一次网页访问。** 在实际生效的策略组选定要测试的节点，打开一个会按规则走代理的网页，再核对连接记录里的实际节点。
+
+![图 21 Android FlClash 节点选择页，圈出选中的 IPv6 Hysteria2 和绿色延迟读数](images/09-1-flclash-android-delay.png)
+
+图 21 · ① 选中的 IPv6 Hysteria2，② 该节点的延迟读数
 
 ### iPhone 和 iPad · 官方 sing-box 导入 JSON
 
@@ -656,9 +665,9 @@ sudo timeout 20 tcpdump -ni any -c 20 'udp dst port 30001'
 2. **在仪表页导入。** 点「配置」旁的 `＋`，选「从文件导入」，选刚收到的 JSON，再点「创建」。回到仪表页，确认下拉框选中刚导入的配置，卡片显示「本地」。
 3. **启动和测试。** 点右下角三角按钮，按系统提示允许 VPN 配置。应用启动后，在「组」里选测试节点。本次测试配置只代理 Google 相关域名。iPad 用 IPv4 Hysteria2 打开了指定网页，切换到 IPv6 节点后也打开了该网页。
 
-![图 20 iPad sing-box MT 仪表页，标出添加配置按钮、本地标记和启动按钮](images/09-2-sing-box-ipad-profile.png)
+![图 22 iPad sing-box MT 仪表页，标出添加配置按钮、本地标记和启动按钮](images/09-2-sing-box-ipad-profile.png)
 
-图 20 · ① 添加配置，② 确认已选择本地配置，③ 启动
+图 22 · ① 添加配置，② 确认已选择本地配置，③ 启动
 
 **关键命令及说明**（本机，已具备兼容核心时）
 
